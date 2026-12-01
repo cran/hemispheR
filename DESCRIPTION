@@ -1,6 +1,6 @@
 Package: hemispheR
 Title: Processing Hemispherical Canopy Images
-Version: 1.1.8
+Version: 1.2.0
 Authors@R: 
     c(person(given="Francesco",
           family="Chianucci",
@@ -21,11 +21,13 @@ Imports: autothresholdr, dplyr, graphics, grDevices, jpeg, dismo,
 Depends: R (>= 4.3), terra (>= 1.8-42)
 LazyData: true
 Language: en-US
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2025-11-07 21:45:19 UTC; francescochianucci
+Packaged: 2026-12-01 11:50:42 UTC; francescochianucci
 Author: Francesco Chianucci [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-5688-2060>),
   Martin Macek [aut] (ORCID: <https://orcid.org/0000-0002-5609-5921>)
 Maintainer: Francesco Chianucci <fchianucci@gmail.com>
 Repository: CRAN
-Date/Publication: 2025-11-08 14:10:02 UTC
+Date/Publication: 2026-12-01 12:10:02 UTC

@@ -1,3 +1,6 @@
+# hemispheR 1.2.0
+- create a `dual_thresholding` function following Macfarlane 2011: <https://doi.org/10.1016/j.agrformet.2011.01.019>
+
 # hemispheR 1.1.8
 - fixed exporting JPEG with NAs mask
 - rast are flipped along rows

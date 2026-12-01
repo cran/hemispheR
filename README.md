@@ -4,6 +4,7 @@
 # hemispheR
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 <img src="inst/extdata/hemisfer_logo.png" width="200"/>
@@ -52,27 +53,27 @@ img<-import_fisheye(image,
 
 <img src="man/figures/README-unnamed-chunk-5-1.png" width="60%" style="display: block; margin: auto;" />
 
-The function has the following parameters:  
+The function has the following parameters:\
 - *filename*: the input image name; any kind of image (i.e., raster
-matrix) can be read using `terra::rast()` functionality;  
+matrix) can be read using `terra::rast()` functionality;\
 - *channel*: the band number (Default value is 3, corresponding to blue
 channel in RGB images, which can be equivalently selected as ‘B’).
 Mixing channel options are also available such as ‘GLA’, ‘Luma’, ‘2BG’,
-‘GEI’, ‘RGB’, see explanations later;  
+‘GEI’, ‘RGB’, see explanations later;\
 - *circ.mask*: a list of three-parameters (x-center (xc), y-center (yc),
 radius (rc)) needed to apply a circular mask. These parameters can be
 also derived using the `camera_fisheye()` function for known
-camera+lenses. If missing, they are automatically calculated;  
+camera+lenses. If missing, they are automatically calculated;\
 - *circular*: it allows to specify if the fisheye image is circular
 (*circular*=TRUE) or fullframe (*circular*=FALSE) type; it affects the
-way the radius (rc) is calculated in case *circ.mask* is omitted;  
+way the radius (rc) is calculated in case *circ.mask* is omitted;\
 - *gamma*: the actual gamma of the image, which is then back-corrected.
 Default value is 2.2, as typical of most image formats (e.g. jpeg
-images). If no gamma correction is required, just write *gamma*=1;  
+images). If no gamma correction is required, just write *gamma*=1;\
 - *stretch*: optionally, users can decide to apply a linear stretch to
-the select image channel, to enhance contrast;  
+the select image channel, to enhance contrast;\
 - *display*: if TRUE, a plot of the imported image is displayed along
-with the circular mask applied;  
+with the circular mask applied;\
 - *message*: if TRUE, a message about the mask parameters applied to
 image is printed.
 
@@ -167,21 +168,24 @@ img.bw<-binarize_fisheye(img,
 
 <img src="man/figures/README-unnamed-chunk-10-1.png" width="60%" style="display: block; margin: auto;" />
 
-Where:  
+Where:\
 - *img*: is the input single-channel raster generated from
-`import_fisheye()`;  
+`import_fisheye()`;\
 - *method*: is the automated thresholding method. Default is set to
 ‘Otsu’; for For other methods, see:
-<https://imagej.net/plugins/auto-threshold>;  
+<https://imagej.net/plugins/auto-threshold>;
+
+‘dual’ thresholding is also introduced following [Macfarlane
+2011](https://doi.org/10.1016/j.agrformet.2011.01.019)\
 - *zonal*: if set to TRUE, it divides the image in four sectors
 (NE,SE,SW,NW directions) and applies an automated classification
 separatedly to each region; useful in case of uneven light conditions in
-the image;  
+the image;\
 - *manual*: alternatively to the automated method, users can insert a
 numeric threshold value; in this case, manual thresholding overrides
-automated classification;  
+automated classification;\
 - *display*: if set to TRUE, a plot of the classified image is
-displayed;  
+displayed;\
 - *export*: if set tot TRUE, a binary jpeg image is stored in a “result”
 folder.
 
@@ -203,7 +207,7 @@ downimg |>
 <img src="man/figures/README-unnamed-chunk-12-1.png" width="60%" style="display: block; margin: auto;" />
 
     #> class       : SpatRaster 
-    #> dimensions  : 2848, 4288, 1  (nrow, ncol, nlyr)
+    #> size        : 2848, 4288, 1  (nrow, ncol, nlyr)
     #> resolution  : 1, 1  (x, y)
     #> extent      : 0, 4288, 0, 2848  (xmin, xmax, ymin, ymax)
     #> coord. ref. :  
@@ -237,19 +241,19 @@ gap.frac<-gapfrac_fisheye(
 ``` r
 head(gap.frac)
 #>                                        id ring     GF0_45    GF45_90   GF90_135
-#> 1 circular_coolpix4500+FC-E8_chestnut.jpg    5 0.03561298 0.07041801 0.04254649
-#> 2 circular_coolpix4500+FC-E8_chestnut.jpg   15 0.06794124 0.04197934 0.20285159
-#> 3 circular_coolpix4500+FC-E8_chestnut.jpg   25 0.10305717 0.06669285 0.08786911
-#> 4 circular_coolpix4500+FC-E8_chestnut.jpg   35 0.08239523 0.04155401 0.05836723
-#> 5 circular_coolpix4500+FC-E8_chestnut.jpg   45 0.02757889 0.03303338 0.03144297
-#> 6 circular_coolpix4500+FC-E8_chestnut.jpg   55 0.06891697 0.01458520 0.01906895
+#> 1 circular_coolpix4500+FC-E8_chestnut.jpg    5 0.03561298 0.07041801 0.04191617
+#> 2 circular_coolpix4500+FC-E8_chestnut.jpg   15 0.06761720 0.04165307 0.20241953
+#> 3 circular_coolpix4500+FC-E8_chestnut.jpg   25 0.10220976 0.06636560 0.08741282
+#> 4 circular_coolpix4500+FC-E8_chestnut.jpg   35 0.08192224 0.04145913 0.05794154
+#> 5 circular_coolpix4500+FC-E8_chestnut.jpg   45 0.02735159 0.03291947 0.03129143
+#> 6 circular_coolpix4500+FC-E8_chestnut.jpg   55 0.06853303 0.01445698 0.01900496
 #>    GF135_180  GF180_225  GF225_270  GF270_315   GF315_360  lens         circ
-#> 1 0.12668810 0.05609833 0.04019293 0.06649858 0.006752412 FC-E8 1136_852_754
-#> 2 0.14235998 0.11460359 0.12028276 0.04903867 0.056008700 FC-E8 1136_852_754
-#> 3 0.07853917 0.05599374 0.09634138 0.06792256 0.106224229 FC-E8 1136_852_754
-#> 4 0.10967222 0.03381894 0.08813624 0.11716016 0.061097671 FC-E8 1136_852_754
-#> 5 0.05687816 0.01977497 0.06933212 0.11588438 0.073508752 FC-E8 1136_852_754
-#> 6 0.05737915 0.08741001 0.07077830 0.19257719 0.036927811 FC-E8 1136_852_754
+#> 1 0.12636656 0.05609833 0.03954984 0.06618342 0.006752412 FC-E8 1136_852_754
+#> 2 0.14181620 0.11427954 0.12006525 0.04871463 0.056008700 FC-E8 1136_852_754
+#> 3 0.07801558 0.05560263 0.09575234 0.06746627 0.105635186 FC-E8 1136_852_754
+#> 4 0.10910298 0.03372434 0.08775675 0.11659256 0.060860490 FC-E8 1136_852_754
+#> 5 0.05657440 0.01973709 0.06861070 0.11527825 0.073091089 FC-E8 1136_852_754
+#> 6 0.05693038 0.08709007 0.07026542 0.19219325 0.036607257 FC-E8 1136_852_754
 #>   channel stretch gamma zonal thd method
 #> 1       3   FALSE   2.2 FALSE 107   Otsu
 #> 2       3   FALSE   2.2 FALSE 107   Otsu
@@ -259,23 +263,23 @@ head(gap.frac)
 #> 6       3   FALSE   2.2 FALSE 107   Otsu
 ```
 
-where:  
+where:\
 - *img.bw*: is the input single-channel binary image generated from
-`binarize_fisheye()`;  
+`binarize_fisheye()`;\
 - *maxVZA*: is the maximum zenith angle (degree) corresponding to the
 radius; it is used to perform lens correction. Default value is set to
-90;  
+90;\
 - *startVZA*: is the lower zenith angle (degree) used for analysis.
-Default values is set to 0;  
+Default values is set to 0;\
 - *endVZA*: is the upper zenith angle (degree) used for analysis.
-Default value is set to 70;  
+Default value is set to 70;\
 - *lens*: define the lens type used for correcting fisheye distortion;
 see `list.lenses` for a list of various fisheye lens available. If
-omitted, an equidistant projection is assumed by default;  
-- *nrings*: number of zenith rings;  
-- *nseg*: number of azimuth sectors;  
+omitted, an equidistant projection is assumed by default;\
+- *nrings*: number of zenith rings;\
+- *nseg*: number of azimuth sectors;\
 - *display*: if set to TRUE, it overlaids the image with the zenith and
-azimuth bins;  
+azimuth bins;\
 - *message*: if set to TRUE, it reports the applied mask used in the
 analysis.
 
@@ -445,7 +449,7 @@ canopy
 #> # A tibble: 1 × 20
 #>   id         Le     L    LX  LXG1  LXG2  DIFN MTA.ell     x VZA   rings azimuths
 #>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>   <dbl> <dbl> <chr> <int>    <int>
-#> 1 circul…  3.65  3.86  0.95  0.84  0.76  6.19      36  2.21 7.5_…     5        8
+#> 1 circul…  3.66  3.86  0.95  0.84  0.76  6.16      36  2.21 7.5_…     5        8
 #> # ℹ 8 more variables: mask <chr>, lens <chr>, channel <chr>, stretch <chr>,
 #> #   gamma <chr>, zonal <chr>, method <chr>, thd <chr>
 ```
@@ -494,6 +498,11 @@ Louhaichi, M., Borman, M.M. and Johnson, D.E., 2001. Spatially located
 platform and aerial photography for documentation of grazing impacts on
 wheat. Geocarto International, 16(1), pp.65-70.
 <https://doi.org/10.1080/10106040108542184>
+
+Macfarlane, C., 2011. Classification method of mixed pixels does not
+affect canopy metrics from digital images of forest
+overstorey. *Agricultural and Forest Meteorology*, *151*(7), pp.833-840.
+<https://doi.org/10.1016/j.agrformet.2011.01.019>
 
 Miller, J.B. A formula for average foliage density. Australian Journal
 of Botany, 15 (1967), pp. 141-144

@@ -2,7 +2,7 @@
 #' @aliases binarize_fisheye
 #' @title Compute the threshold of a single-channel fisheye image, and return a binary fisheye image of canopy (0) and gap (1) pixels
 #' @param img SpatRaster. A single layer fisheye image imported by [import_fisheye()] using the [terra::rast()] functionality.
-#' @param method Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'.
+#' @param method Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function, a manual or a dual thresholding. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'.
 #' @param zonal Logical. If is set to TRUE, it divides the images in four (N, W, S, E) regions and classify each region separately. Useful in case of uneven illumination condition in the image.
 #' @param manual Numeric. It uses a manual thresholding instead of automatic one. If selected, it overrides automatic thresholding.
 #' @param display Logical. If is set to TRUE, it plots the classified binary image. Default to FALSE.
@@ -58,6 +58,13 @@ binarize_fisheye <- function(img,
     stop('You selected zonal analysis AND manual thresholding: please decide!')
   }
 
+
+  if (zonal == TRUE &&
+      is.null(manual) &&
+      method == "dual") {
+    stop('Zonal thresholding available only for single thresholding')
+  }
+
   if(zonal==TRUE & is.null(manual)){
 
     spmk<-zonal_mask(img)
@@ -93,13 +100,55 @@ binarize_fisheye <- function(img,
     base::names(img.bw) <- base::names(img)
   }
 
-  if (zonal==FALSE & is.null(manual)){
-    img.mat <- matrix(terra::values(img),nrow = nrow(img),byrow=T)
-    th <- autothresholdr::auto_thresh(round(img.mat), method=method,ignore_na=TRUE)
+  # if (zonal==FALSE & is.null(manual)){
+  #   img.mat <- matrix(terra::values(img),nrow = nrow(img),byrow=T)
+  #   th <- autothresholdr::auto_thresh(round(img.mat), method=method,ignore_na=TRUE)
+  #   th <- unlist(th)
+  #   img.bw <- terra::classify(img, rbind(c(-Inf,th,0),c( th,Inf,1)))
+  #   base::names(img.bw) <- base::names(img)
+  # }
+
+
+
+  if (zonal == FALSE &
+      is.null(manual) &
+      method != "dual") {
+
+    img.mat <- matrix(
+      terra::values(img),
+      nrow = nrow(img),
+      byrow = TRUE
+    )
+
+    th <- autothresholdr::auto_thresh(
+      round(img.mat),
+      method = method,
+      ignore_na = TRUE
+    )
+
     th <- unlist(th)
-    img.bw <- terra::classify(img, rbind(c(-Inf,th,0),c( th,Inf,1)))
-    base::names(img.bw) <- base::names(img)
+
+    img.bw <- terra::classify(
+      img,
+      rbind(
+        c(-Inf, th, 0),
+        c(th, Inf, 1)
+      )
+    )
+
+    names(img.bw) <- names(img)
   }
+
+  if (zonal == FALSE &&
+      is.null(manual) &&
+      method == "dual") {
+
+    res <- dual_thresholding(img)
+    img.bw <- res$image
+    th <- res$thresholds
+
+  }
+
 
   if (!is.null(manual)){
     method='manual'

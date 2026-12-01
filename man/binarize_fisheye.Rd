@@ -16,7 +16,7 @@ binarize_fisheye(
 \arguments{
 \item{img}{SpatRaster. A single layer fisheye image imported by \code{\link[=import_fisheye]{import_fisheye()}} using the \code{\link[terra:rast]{terra::rast()}} functionality.}
 
-\item{method}{Character. The method used to threshold the image, using the \code{\link[autothresholdr:auto_thresh]{autothresholdr::auto_thresh()}} function. For details, see \url{https://imagej.net/plugins/auto-threshold}. Default = 'Otsu'.}
+\item{method}{Character. The method used to threshold the image, using the \code{\link[autothresholdr:auto_thresh]{autothresholdr::auto_thresh()}} function, a manual or a dual thresholding. For details, see \url{https://imagej.net/plugins/auto-threshold}. Default = 'Otsu'.}
 
 \item{zonal}{Logical. If is set to TRUE, it divides the images in four (N, W, S, E) regions and classify each region separately. Useful in case of uneven illumination condition in the image.}
 
