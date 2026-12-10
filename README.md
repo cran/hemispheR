@@ -51,7 +51,7 @@ img<-import_fisheye(image,
                     message=TRUE)
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="60%" style="display: block; margin: auto;" />
+<img src="man/figures/README-unnamed-chunk-5-1.png" width="60%" style="display: block; margin: auto;" /><img src="man/figures/README-unnamed-chunk-5-2.png" width="60%" style="display: block; margin: auto;" />
 
 The function has the following parameters:\
 - *filename*: the input image name; any kind of image (i.e., raster
@@ -111,7 +111,7 @@ img2<-import_fisheye(image2,
                message=TRUE)
 ```
 
-<img src="man/figures/README-unnamed-chunk-9-1.png" width="60%" style="display: block; margin: auto;" />
+<img src="man/figures/README-unnamed-chunk-9-1.png" width="60%" style="display: block; margin: auto;" /><img src="man/figures/README-unnamed-chunk-9-2.png" width="60%" style="display: block; margin: auto;" />
 
 Beside the numeric bands, other options in the `channel` argument are:
 
@@ -173,10 +173,7 @@ Where:\
 `import_fisheye()`;\
 - *method*: is the automated thresholding method. Default is set to
 ‘Otsu’; for For other methods, see:
-<https://imagej.net/plugins/auto-threshold>;
-
-‘dual’ thresholding is also introduced following [Macfarlane
-2011](https://doi.org/10.1016/j.agrformet.2011.01.019)\
+<https://imagej.net/plugins/auto-threshold>;\
 - *zonal*: if set to TRUE, it divides the image in four sectors
 (NE,SE,SW,NW directions) and applies an automated classification
 separatedly to each region; useful in case of uneven light conditions in
@@ -241,26 +238,26 @@ gap.frac<-gapfrac_fisheye(
 ``` r
 head(gap.frac)
 #>                                        id ring     GF0_45    GF45_90   GF90_135
-#> 1 circular_coolpix4500+FC-E8_chestnut.jpg    5 0.03561298 0.07041801 0.04191617
-#> 2 circular_coolpix4500+FC-E8_chestnut.jpg   15 0.06761720 0.04165307 0.20241953
-#> 3 circular_coolpix4500+FC-E8_chestnut.jpg   25 0.10220976 0.06636560 0.08741282
-#> 4 circular_coolpix4500+FC-E8_chestnut.jpg   35 0.08192224 0.04145913 0.05794154
-#> 5 circular_coolpix4500+FC-E8_chestnut.jpg   45 0.02735159 0.03291947 0.03129143
-#> 6 circular_coolpix4500+FC-E8_chestnut.jpg   55 0.06853303 0.01445698 0.01900496
-#>    GF135_180  GF180_225  GF225_270  GF270_315   GF315_360  lens         circ
-#> 1 0.12636656 0.05609833 0.03954984 0.06618342 0.006752412 FC-E8 1136_852_754
-#> 2 0.14181620 0.11427954 0.12006525 0.04871463 0.056008700 FC-E8 1136_852_754
-#> 3 0.07801558 0.05560263 0.09575234 0.06746627 0.105635186 FC-E8 1136_852_754
-#> 4 0.10910298 0.03372434 0.08775675 0.11659256 0.060860490 FC-E8 1136_852_754
-#> 5 0.05657440 0.01973709 0.06861070 0.11527825 0.073091089 FC-E8 1136_852_754
-#> 6 0.05693038 0.08709007 0.07026542 0.19219325 0.036607257 FC-E8 1136_852_754
+#> 1 circular_coolpix4500+FC-E8_chestnut.jpg    5 0.10053577 0.17717042 0.10557832
+#> 2 circular_coolpix4500+FC-E8_chestnut.jpg   15 0.13728667 0.09972811 0.29650032
+#> 3 circular_coolpix4500+FC-E8_chestnut.jpg   25 0.19092628 0.12448459 0.18180040
+#> 4 circular_coolpix4500+FC-E8_chestnut.jpg   35 0.16010784 0.08505289 0.13153912
+#> 5 circular_coolpix4500+FC-E8_chestnut.jpg   45 0.06637118 0.07912822 0.08584309
+#> 6 circular_coolpix4500+FC-E8_chestnut.jpg   55 0.14992801 0.03500449 0.05506319
+#>   GF135_180  GF180_225  GF225_270  GF270_315  GF315_360  lens         circ
+#> 1 0.2614148 0.10746927 0.09292605 0.15033092 0.02090032 FC-E8 1136_852_754
+#> 2 0.2240348 0.19939512 0.21337684 0.09591704 0.11201740 FC-E8 1136_852_754
+#> 3 0.1611362 0.11850596 0.16480136 0.13454142 0.18168728 FC-E8 1136_852_754
+#> 4 0.2221906 0.07539495 0.17001091 0.22117113 0.13201461 FC-E8 1136_852_754
+#> 5 0.1444356 0.04909649 0.15153586 0.20714475 0.15085241 FC-E8 1136_852_754
+#> 6 0.1207847 0.14868021 0.14848057 0.26533355 0.09161431 FC-E8 1136_852_754
 #>   channel stretch gamma zonal thd method
-#> 1       3   FALSE   2.2 FALSE 107   Otsu
-#> 2       3   FALSE   2.2 FALSE 107   Otsu
-#> 3       3   FALSE   2.2 FALSE 107   Otsu
-#> 4       3   FALSE   2.2 FALSE 107   Otsu
-#> 5       3   FALSE   2.2 FALSE 107   Otsu
-#> 6       3   FALSE   2.2 FALSE 107   Otsu
+#> 1       3    TRUE     1 FALSE  79   Otsu
+#> 2       3    TRUE     1 FALSE  79   Otsu
+#> 3       3    TRUE     1 FALSE  79   Otsu
+#> 4       3    TRUE     1 FALSE  79   Otsu
+#> 5       3    TRUE     1 FALSE  79   Otsu
+#> 6       3    TRUE     1 FALSE  79   Otsu
 ```
 
 where:\
@@ -449,7 +446,7 @@ canopy
 #> # A tibble: 1 × 20
 #>   id         Le     L    LX  LXG1  LXG2  DIFN MTA.ell     x VZA   rings azimuths
 #>   <chr>   <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>   <dbl> <dbl> <chr> <int>    <int>
-#> 1 circul…  3.66  3.86  0.95  0.84  0.76  6.16      36  2.21 7.5_…     5        8
+#> 1 circul…  2.78  2.91  0.96  0.83  0.75  12.2      41  1.88 7.5_…     5        8
 #> # ℹ 8 more variables: mask <chr>, lens <chr>, channel <chr>, stretch <chr>,
 #> #   gamma <chr>, zonal <chr>, method <chr>, thd <chr>
 ```

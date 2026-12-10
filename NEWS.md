@@ -1,3 +1,6 @@
+# hemispheR 1.3.0
+- `dual_thresholding` function disabled at the moment (it works only for restricted-view photos)
+
 # hemispheR 1.2.0
 - create a `dual_thresholding` function following Macfarlane 2011: <https://doi.org/10.1016/j.agrformet.2011.01.019>
 

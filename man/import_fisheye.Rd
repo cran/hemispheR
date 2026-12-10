@@ -10,8 +10,8 @@ import_fisheye(
   channel = 3,
   circ.mask = NULL,
   circular = TRUE,
-  gamma = 2.2,
-  stretch = FALSE,
+  gamma = 1,
+  stretch = T,
   display = FALSE,
   message = TRUE
 )

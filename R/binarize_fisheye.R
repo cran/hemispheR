@@ -2,7 +2,7 @@
 #' @aliases binarize_fisheye
 #' @title Compute the threshold of a single-channel fisheye image, and return a binary fisheye image of canopy (0) and gap (1) pixels
 #' @param img SpatRaster. A single layer fisheye image imported by [import_fisheye()] using the [terra::rast()] functionality.
-#' @param method Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function, a manual or a dual thresholding. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'.
+#' @param method Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function, or a manual thresholding. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'.
 #' @param zonal Logical. If is set to TRUE, it divides the images in four (N, W, S, E) regions and classify each region separately. Useful in case of uneven illumination condition in the image.
 #' @param manual Numeric. It uses a manual thresholding instead of automatic one. If selected, it overrides automatic thresholding.
 #' @param display Logical. If is set to TRUE, it plots the classified binary image. Default to FALSE.
@@ -59,11 +59,11 @@ binarize_fisheye <- function(img,
   }
 
 
-  if (zonal == TRUE &&
-      is.null(manual) &&
-      method == "dual") {
-    stop('Zonal thresholding available only for single thresholding')
-  }
+  # if (zonal == TRUE &&
+  #     is.null(manual) &&
+  #     method == "dual") {
+  #   stop('Zonal thresholding available only for single thresholding')
+  # }
 
   if(zonal==TRUE & is.null(manual)){
 
@@ -75,22 +75,22 @@ binarize_fisheye <- function(img,
     img.s4<-terra::rast(matrix(spmk[,,4],nrow = nrow(img),byrow=T))
 
     img.mat1 <- matrix(terra::values(img.s1),nrow = nrow(img.s1),byrow=T)
-    th1 <- autothresholdr::auto_thresh(round(img.mat1), method=method,ignore_na=TRUE)
+    th1 <- autothresholdr::auto_thresh(round(img.mat1), method=method,ignore_white=T, ignore_na=TRUE)
     th1 <- unlist(th1)
     img.bw1 <- terra::classify(img.s1, rbind(c(-Inf,th1,0),c( th1,Inf,1)))
 
     img.mat2 <- matrix(terra::values(img.s2),nrow = nrow(img.s2),byrow=T)
-    th2 <- autothresholdr::auto_thresh(round(img.mat2), method=method,ignore_na=TRUE)
+    th2 <- autothresholdr::auto_thresh(round(img.mat2), method=method,ignore_white=T, ignore_na=TRUE)
     th2 <- unlist(th2)
     img.bw2 <- terra::classify(img.s2, rbind(c(-Inf,th2,0),c( th2,Inf,1)))
 
     img.mat3 <- matrix(terra::values(img.s3),nrow = nrow(img.s4),byrow=T)
-    th3 <- autothresholdr::auto_thresh(round(img.mat3), method=method,ignore_na=TRUE)
+    th3 <- autothresholdr::auto_thresh(round(img.mat3), method=method,ignore_white=T, ignore_na=TRUE)
     th3 <- unlist(th3)
     img.bw3 <- terra::classify(img.s3, rbind(c(-Inf,th3,0),c( th3,Inf,1)))
 
     img.mat4 <- matrix(terra::values(img.s4),nrow = nrow(img.s4),byrow=T)
-    th4 <- autothresholdr::auto_thresh(round(img.mat4), method=method,ignore_na=TRUE)
+    th4 <- autothresholdr::auto_thresh(round(img.mat4), method=method,ignore_white=T, ignore_na=TRUE)
     th4 <- unlist(th4)
     img.bw4 <- terra::classify(img.s4, rbind(c(-Inf,th4,0),c( th4,Inf,1)))
 
@@ -111,8 +111,7 @@ binarize_fisheye <- function(img,
 
 
   if (zonal == FALSE &
-      is.null(manual) &
-      method != "dual") {
+      is.null(manual)) {
 
     img.mat <- matrix(
       terra::values(img),
@@ -123,6 +122,7 @@ binarize_fisheye <- function(img,
     th <- autothresholdr::auto_thresh(
       round(img.mat),
       method = method,
+      ignore_white=T,
       ignore_na = TRUE
     )
 
@@ -139,15 +139,15 @@ binarize_fisheye <- function(img,
     names(img.bw) <- names(img)
   }
 
-  if (zonal == FALSE &&
-      is.null(manual) &&
-      method == "dual") {
-
-    res <- dual_thresholding(img)
-    img.bw <- res$image
-    th <- res$thresholds
-
-  }
+  # if (zonal == FALSE &&
+  #     is.null(manual) &&
+  #     method == "dual") {
+  #
+  #   res <- dual_thresholding(img)
+  #   img.bw <- res$image
+  #   th <- res$thresholds
+  #
+  # }
 
 
   if (!is.null(manual)){

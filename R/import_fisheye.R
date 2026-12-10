@@ -45,7 +45,7 @@
 #' }
 #' @export
 
-import_fisheye <- function(filename, channel=3, circ.mask=NULL,circular=TRUE,gamma=2.2, stretch=FALSE, display=FALSE,message=TRUE){
+import_fisheye <- function(filename, channel=3, circ.mask=NULL,circular=TRUE,gamma=1, stretch=T, display=FALSE,message=TRUE){
 
 
 
@@ -224,6 +224,8 @@ import_fisheye <- function(filename, channel=3, circ.mask=NULL,circular=TRUE,gam
               It will affect subsequent mask calculations.')
     }
 
+    terra::values(img)[!circular.mask] <- NA
+
     # xc=terra::ext(img)[2]/2
     # yc=terra::ext(img)[4]/2
 
@@ -245,7 +247,7 @@ import_fisheye <- function(filename, channel=3, circ.mask=NULL,circular=TRUE,gam
     }
 
     if((circular==TRUE) | (circular==FALSE & !is.null(circ.mask))) {
-      terra::values(img)[!circular.mask] <- NA
+      # terra::values(img)[!circular.mask] <- NA
     }
 
   })
@@ -256,7 +258,22 @@ import_fisheye <- function(filename, channel=3, circ.mask=NULL,circular=TRUE,gam
   terra::metags(img) <- cbind(c('channel','stretch','gamma'),
                               c(channel, as.character(stretch), gamma))
 
+  if (display==TRUE){
+    terra::crs(img) <-NULL
+    terra::ext(img) <- terra::ext(terra::rast(x=filename))
+    terra::plot(img,col=gray.colors(55), main='circular mask')
 
+
+
+    if (circular==TRUE){
+      dd <- dismo::circles(cbind(xc,yc), rc, lonlat=F)
+      plot(dd,  add=TRUE, border='red', lwd=3)
+      graphics::segments(xc,yc,xc+rc,yc,col='red',lwd=3)
+    }
+    if (circular==FALSE){
+      graphics::segments(xc,yc,terra::ext(img)[2],terra::ext(img)[4],col='red',lwd=3)
+    }
+  }
   return(img)
 }
 
